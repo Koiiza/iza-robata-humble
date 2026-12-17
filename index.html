@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Iza Robata links</title>
-<meta name="claude:search" content="A mobile link page for Iza Robata, a Japanese robata and ramen restaurant in Humble, Texas. It leads with the holiday menu sets, then pickup, DoorDash and phone ordering, the Weekend Glow Up cocktail deal, happy hour and lunch special cards that open the full flyers, the Iza Rewards points menu, and directions and phone contact. Dark brown background with gold lettering and red accents, like a printed menu.">
+<meta name="claude:search" content="A mobile link page for Iza Robata, a Japanese robata and ramen restaurant in Humble, Texas. It leads with the holiday menu sets, then pickup, DoorDash and phone ordering, the happy hour and lunch special cards that open the full flyers, a Celebrate with us section (free birthday dessert, reservations, gift cards), the Iza Rewards points menu, and directions and phone contact. Dark brown background with gold lettering and red accents, like a printed menu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,500;0,700;1,500&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
@@ -102,12 +102,6 @@ h1{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:.16e
   </section>
 
   <style>
-  .glow{border:1px solid #d9574f;border-top:3px solid var(--red);background:linear-gradient(180deg,#43201a,var(--panel));padding:18px 16px;display:flex;flex-direction:column;gap:6px;text-align:center}
-  .glow .eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-  .glow h3{font-family:var(--display);font-size:24px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-  .glow .big{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.1;color:var(--gold)}
-  .glow .days{display:flex;justify-content:center;gap:8px;margin-top:4px}
-  .glow .days span{border:1px solid #d9574f;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
   .special{--ac:var(--amber);border:1px solid var(--line);border-top:3px solid var(--ac);background:linear-gradient(180deg,#2c1d15,var(--panel));padding:22px 16px 16px;display:flex;flex-direction:column;gap:12px;text-align:center}
   .special.lunch{--ac:var(--lime);background:linear-gradient(180deg,#1f2414,var(--panel))}
   .special .eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
@@ -120,13 +114,6 @@ h1{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:.16e
   <section aria-labelledby="spec">
     <h2 class="group" id="spec">Specials</h2>
     <div class="specials">
-      <div class="glow">
-        <p class="eyebrow">&#10022; Weekend Glow Up &#10022;</p>
-        <p class="big">50% off cocktails</p>
-        <p>For every guest at the table.</p>
-        <div class="days"><span>Fri</span><span>Sat</span><span>Sun</span></div>
-      </div>
-
       <article class="special lunch" aria-labelledby="lu">
         <p class="eyebrow">Sushi &middot; Sashimi &middot; Bento</p>
         <h3 id="lu">Lunch Special</h3>
@@ -152,6 +139,37 @@ h1{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:.16e
         <button type="button" class="btn alt" data-open="happy">See the full happy hour flyer <span aria-hidden="true">&rarr;</span></button>
         <p class="fine">Dine-in only. Cannot be combined with other offers. While supplies last.</p>
       </article>
+    </div>
+  </section>
+
+  <style>
+  .perks{display:flex;flex-direction:column;gap:10px}
+  .perk{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:14px 16px}
+  .perk.hot{border-color:var(--gold);border-top:3px solid var(--gold);background:linear-gradient(180deg,#3a2a18,var(--panel))}
+  .perk svg{width:36px;height:36px;grid-row:1 / span 2;color:var(--gold);justify-self:center}
+  .perk h3{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.03em;color:var(--cream)}
+  .perk p{font-size:13px;color:var(--muted);grid-column:2}
+  .perk .btn{grid-column:1 / -1;margin-top:10px;font-size:13px;min-height:48px}
+  </style>
+  <section aria-labelledby="perks">
+    <h2 class="group" id="perks">Celebrate with us</h2>
+    <div class="perks">
+      <div class="perk hot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M5 17c2 1.6 3.5 1.6 5.5 0s3.5-1.6 5.5 0 2.5 1.2 3 .6M12 13V9M12 9c-1 0-1.6-.8-1.6-1.6C10.4 6.2 12 5 12 3.5 12 5 13.6 6.2 13.6 7.4 13.6 8.2 13 9 12 9z"/></svg>
+        <h3>Free dessert for birthdays</h3>
+        <p>Celebrating a birthday? Let your server know and dessert is on us.</p>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+        <h3>Reservations available</h3>
+        <p>Planning a night out with family or friends? Book your table with us.</p>
+        <a class="btn alt" href="tel:+18323288118">Call to reserve &middot; (832) 328-8118</a>
+      </div>
+      <div class="perk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10 8 8 7.2 8 5.6 8 4.4 9 3.8 10 3.8c1.6 0 2 2.2 2 4.2zM12 8c2 0 4-.8 4-2.4 0-1.2-1-1.8-2-1.8-1.6 0-2 2.2-2 4.2z"/></svg>
+        <h3>Gift cards available</h3>
+        <p>A thoughtful gift for the food lover in your life. Ask our team in the restaurant.</p>
+      </div>
     </div>
   </section>
 
@@ -233,7 +251,7 @@ h1{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:.16e
 
 
   <style>footer{text-align:center;color:var(--muted);font-size:13px}</style>
-  <footer>Please inform us of any allergies. Prices subject to change.</footer>
+  <footer><span style="display:block;text-wrap:balance">A 20% automatic gratuity is added for parties of 6 or more.</span><span style="display:block;text-wrap:balance;margin-top:6px">Please inform us of any allergies. Prices subject to change.</span></footer>
  </div>
 </div>
 
