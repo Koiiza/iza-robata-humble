@@ -314,18 +314,22 @@ footer{text-align:center;color:var(--muted);font-size:13px}
   function money(v){ v = (v||'').trim(); return v ? '$' + v.replace(/^\$/, '') : ''; }
   function usDate(iso){ if(!iso) return ''; var p = iso.split('-'); return p[1] + '/' + p[2] + '/' + p[0]; }
 
-  function availabilitySummary(){
+  var DAY_NAMES = {MON:'Monday',TUE:'Tuesday',WED:'Wednesday',THU:'Thursday',FRI:'Friday',SAT:'Saturday',SUN:'Sunday'};
+  function availabilityByDay(){
     var picked = {};
     Array.prototype.forEach.call(daysEl.querySelectorAll('input:checked'), function(i){
       var p = i.value.split('|'); (picked[p[0]] = picked[p[0]] || []).push(p[1]);
     });
-    var lines = DAYS.map(function(d){
-      var s = picked[d];
-      if(!s) return d + ': not available';
-      if(s.length === 2) return d + ': any shift (open to close)';
-      return d + ': ' + (s[0] === 'open' ? 'Open - 4:30' : '4:30 - Close');
+    return DAYS.map(function(d){
+      var s = picked[d] || [];
+      var text = s.length === 2 ? 'ANY SHIFT (Open to Close)'
+               : s.length === 1 ? (s[0] === 'open' ? 'Opening shift only (Open - 4:30)' : 'Closing shift only (4:30 - Close)')
+               : 'Not available';
+      return [d, text];
     });
-    return lines.join(' | ');
+  }
+  function openDays(){
+    return availabilityByDay().filter(function(x){ return x[1] !== 'Not available'; }).map(function(x){ return x[0]; });
   }
 
   function buildPayload(){
@@ -338,32 +342,39 @@ footer{text-align:center;color:var(--muted);font-size:13px}
     o['from_name'] = 'Iza Robata Website';
     o['email'] = val('email');                 /* Web3Forms uses this as Reply-To so you can answer the applicant directly */
     if(form.elements.botcheck.checked) o['botcheck'] = true;   /* spam trap */
+    function put(key, value){ value = (value || '').trim(); if(value) o[key] = value; }
+    var days = openDays();
+    o['00 SUMMARY'] = name + ' | ' + val('position') + ' | available from ' + usDate(val('avail_date')) +
+                      ' | works ' + (days.length ? days.join(', ') : 'no days selected');
     o['01 Full name'] = name;
     o['02 Date of birth'] = usDate(val('dob'));
     o['03 Address'] = addr;
     o['04 Phone'] = val('phone');
-    o['06 Position applied for'] = val('position');
-    o['07 Date available'] = usDate(val('avail_date'));
-    o['08 Desired salary'] = money(val('salary'));
-    o['09 US citizen'] = cit;
-    o['10 Authorized to work in US'] = cit === 'No' ? form.elements.authorized.value : 'n/a (US citizen)';
-    o['11 Availability'] = availabilitySummary();
-    o['12 Previous company'] = val('prev_company');
-    o['13 Previous company phone'] = val('prev_phone');
-    o['14 Previous company address'] = val('prev_address');
-    o['15 Previous supervisor'] = val('prev_supervisor');
-    o['16 Previous job title'] = val('prev_title');
-    o['17 Starting salary'] = money(val('prev_start_salary'));
-    o['18 Ending salary'] = money(val('prev_end_salary'));
-    o['19 Employed from'] = val('prev_from');
-    o['20 Employed to'] = val('prev_to');
-    o['21 Reason for leaving'] = val('prev_reason');
-    o['22 OK to contact previous supervisor'] = form.elements.contact_ok.value;
-    o['23 Certified answers true'] = 'Yes';
-    o['24 Signature (typed)'] = val('signature');
-    o['25 Signed on'] = usDate(val('sign_date'));
-    o['26 Submitted'] = new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}) + ' (Central)';
-    Object.keys(o).forEach(function(k){ if(o[k] === '' ) o[k] = '(not provided)'; });
+    o['05 Position applied for'] = val('position');
+    o['06 Date available'] = usDate(val('avail_date'));
+    put('07 Desired salary', money(val('salary')));
+    o['08 US citizen'] = cit;
+    o['09 Authorized to work in US'] = cit === 'No' ? form.elements.authorized.value : 'n/a (US citizen)';
+    availabilityByDay().forEach(function(x, i){ o['10.' + (i+1) + ' Available ' + DAY_NAMES[x[0]]] = x[1]; });
+
+    var anyPrev = ['prev_company','prev_phone','prev_address','prev_supervisor','prev_title','prev_start_salary','prev_end_salary','prev_from','prev_to','prev_reason'].some(function(id){ return val(id); });
+    if(anyPrev){
+      put('11.1 Previous company', val('prev_company'));
+      put('11.2 Previous job title', val('prev_title'));
+      put('11.3 Previous company phone', val('prev_phone'));
+      put('11.4 Previous company address', val('prev_address'));
+      put('11.5 Previous supervisor', val('prev_supervisor'));
+      put('11.6 Employed from - to', [val('prev_from'), val('prev_to')].filter(Boolean).join(' to '));
+      put('11.7 Pay (start - end)', [money(val('prev_start_salary')), money(val('prev_end_salary'))].filter(Boolean).join(' to '));
+      put('11.8 Reason for leaving', val('prev_reason'));
+      put('11.9 OK to contact previous supervisor', form.elements.contact_ok.value);
+    } else {
+      o['11 Previous employment'] = 'None listed';
+    }
+    o['12 Certified answers true'] = 'Yes';
+    o['13 Signature (typed)'] = val('signature');
+    o['14 Signed on'] = usDate(val('sign_date'));
+    o['15 Submitted'] = new Date().toLocaleString('en-US',{timeZone:'America/Chicago'}) + ' (Central)';
     return o;
   }
 
